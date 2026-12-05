@@ -18,5 +18,45 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build:
+      context: ../apps/api
+      dockerfile: Dockerfile
+    container_name: odin-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-odin}:${POSTGRES_PASSWORD:-odin_dev_password}@postgres:5432/${POSTGRES_DB:-odin}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      EMBEDDING_DEVICE: cpu
+      LOCAL_STORAGE_PATH: /app/storage
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-odin-local-production-secret-key-change-me-32bytes}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    volumes:
+      - odin_storage:/app/storage
+
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://127.0.0.1:8000/api/v1
+    container_name: odin-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
 volumes:
   odin_pgdata:
+  odin_storage:
