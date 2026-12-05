@@ -1,0 +1,9 @@
+[project]
+name = "odin-api"
+version = "0.1.0"
+description = "ODIN Multi-Agent Contract Intelligence API"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

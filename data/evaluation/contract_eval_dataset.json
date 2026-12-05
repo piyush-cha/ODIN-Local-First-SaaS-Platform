@@ -1,0 +1,43 @@
+{
+  "contract_file": "data/sample-contracts/sample_vendor_nda.txt",
+  "qa_cases": [
+    {
+      "id": "qa-renewal-notice",
+      "question": "How many days written notice is required to prevent auto-renewal?",
+      "expected_clause_reference": "2.1",
+      "expected_keywords": ["sixty", "60", "days"],
+      "answerable": true
+    },
+    {
+      "id": "qa-late-interest",
+      "question": "What is the overdue invoice interest rate?",
+      "expected_clause_reference": "3.1",
+      "expected_keywords": ["1.5%", "month"],
+      "answerable": true
+    },
+    {
+      "id": "qa-liability-cap",
+      "question": "What is the limitation of liability cap for Vendor?",
+      "expected_clause_reference": "5.1",
+      "expected_keywords": ["three", "3", "months"],
+      "answerable": true
+    },
+    {
+      "id": "qa-unanswerable-governing-law",
+      "question": "Which state or country governs arbitration under this agreement?",
+      "expected_clause_reference": null,
+      "expected_keywords": [],
+      "answerable": false
+    }
+  ],
+  "norns_cases": [
+    {
+      "id": "norns-nda-renewal",
+      "effective_date": "2026-01-15",
+      "term_months": 12,
+      "notice_days": 60,
+      "expected_term_end": "2027-01-15",
+      "expected_notice_deadline": "2026-11-16"
+    }
+  ]
+}

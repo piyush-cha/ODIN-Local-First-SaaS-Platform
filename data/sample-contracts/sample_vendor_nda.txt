@@ -1,0 +1,19 @@
+MUTUAL NON-DISCLOSURE AND VENDOR SERVICES AGREEMENT
+
+1.1 Parties and Effective Date
+This Agreement is entered into as of January 15, 2026 ("Effective Date") by and between Acme Cloud Corp ("Client") and Northstar Data Systems LLC ("Vendor").
+
+2.1 Term and Auto-Renewal
+This Agreement shall remain in effect for an initial term of twelve (12) months from the Effective Date and shall automatically renew for successive twelve (12) month periods unless either party provides written notice of non-renewal at least sixty (60) days prior to the end of the then-current term.
+
+3.1 Payment Terms and Late Penalties
+Client shall pay undisputed invoices within thirty (30) days of receipt (Net 30). Overdue amounts shall accrue interest at 1.5% per month.
+
+4.1 Confidentiality and Data Protection
+Vendor shall maintain all Client Confidential Information in strict confidence for five (5) years following expiration or termination of this Agreement.
+
+5.1 Limitation of Liability
+Except for breaches of Section 4.1, Vendor's aggregate liability under this Agreement shall not exceed the fees paid by Client in the three (3) months preceding the claim.
+
+6.1 Termination for Cause
+Either party may terminate this Agreement upon thirty (30) days written notice if the other party materially breaches this Agreement and fails to cure such breach within the notice period.

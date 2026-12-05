@@ -1,0 +1,41 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Next.js
+node_modules/
+apps/web/.next/
+apps/web/out/
+
+# Local Storage & Private Contracts (never commit uploaded documents)
+storage/*
+!storage/.gitkeep
+apps/api/storage/
+
+# Local Models & Database Volumes
+models/
+*.gguf
+
+*.bin
+*.safetensors
+pgdata/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
